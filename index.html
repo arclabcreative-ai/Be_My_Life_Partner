@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Be My Life Partner</title>
+    <meta
+      name="description"
+      content="A playful romantic confession card with moving accept and reject buttons"
+    />
+    <meta property="og:title" content="Be My Life Partner" />
+    <meta property="og:description" content="A playful romantic confession card with a tiny question to answer" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#071326" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="proposal" aria-labelledby="proposal-title">
+      <div class="ambient" aria-hidden="true">
+        <span class="spark spark-1"></span>
+        <span class="spark spark-2"></span>
+        <span class="spark spark-3"></span>
+        <span class="spark spark-4"></span>
+      </div>
+      <canvas id="motionCanvas" aria-hidden="true"></canvas>
+
+      <section class="proposal-card" id="proposalCard">
+        <p class="soft-line">มีเรื่องอยากถามแบบจริงจังนิดนึง</p>
+        <h1 id="proposal-title">เป็นแฟนกันไหม</h1>
+        <p class="message">
+          ชอบเวลาที่ได้คุยกับเธอ ชอบวันที่มีเธออยู่ในวันของฉัน
+          และอยากดูแลความรู้สึกนี้ไปนาน ๆ
+        </p>
+
+        <div class="button-zone" id="buttonZone">
+          <button class="answer-button accept" id="acceptButton" type="button">
+            <span aria-hidden="true">♥</span>
+            ตกลง
+          </button>
+          <button class="answer-button reject" id="rejectButton" type="button">
+            ปฏิเสธ
+          </button>
+        </div>
+
+        <p class="tiny-note" id="tinyNote" aria-live="polite">
+          ถ้าเธอยิ้มอยู่ตอนอ่าน แปลว่าเรามีลุ้นแล้วนะ
+        </p>
+      </section>
+
+      <section class="celebration" id="celebration" aria-live="polite" tabindex="-1" hidden>
+        <p class="soft-line">บันทึกสถานะใหม่เรียบร้อย</p>
+        <h2>เย้! เราเป็นแฟนกันแล้วนะ</h2>
+        <p>
+          ขอบคุณที่เลือกกัน จากนี้ขอให้ทุกวันของเราเต็มไปด้วยเสียงหัวเราะ
+          ความสบายใจ และความรักที่ค่อย ๆ โตขึ้นทุกวัน
+        </p>
+        <button class="answer-button replay" id="replayButton" type="button">
+          ขออ่านอีกรอบ
+        </button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

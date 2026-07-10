@@ -1,0 +1,433 @@
+:root {
+  color-scheme: dark;
+  --bg: oklch(0.08 0.055 305);
+  --ink: oklch(0.98 0.01 250);
+  --muted: oklch(0.84 0.055 300);
+  --soft: oklch(0.84 0.2 148);
+  --magenta: oklch(0.72 0.29 338);
+  --magenta-2: oklch(0.8 0.24 355);
+  --green: oklch(0.86 0.28 143);
+  --green-2: oklch(0.94 0.2 128);
+  --panel: oklch(0.16 0.07 305 / 0.66);
+  --line: oklch(0.82 0.18 318 / 0.28);
+  --shadow: oklch(0.04 0.06 305 / 0.72);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, oklch(0.08 0.07 305 / 0.12), oklch(0.04 0.04 305 / 0.46)),
+    url("assets/night-sea-florals.png") center / cover fixed,
+    var(--bg);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.proposal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  isolation: isolate;
+}
+
+.proposal::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  background:
+    radial-gradient(circle at 50% 42%, oklch(0.16 0.1 145 / 0.14), transparent 18rem),
+    radial-gradient(circle at 50% 58%, oklch(0.18 0.12 330 / 0.12), transparent 20rem),
+    linear-gradient(90deg, oklch(0.03 0.04 305 / 0.58), transparent 26%, transparent 74%, oklch(0.03 0.04 305 / 0.58));
+  pointer-events: none;
+}
+
+.proposal::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image:
+    radial-gradient(circle, oklch(0.95 0.02 250 / 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle, oklch(0.84 0.26 145 / 0.52) 0 1px, transparent 1.5px),
+    radial-gradient(circle, oklch(0.78 0.26 338 / 0.42) 0 1px, transparent 1.5px);
+  background-position: 18px 24px, 74px 90px;
+  background-size: 160px 160px, 240px 240px, 300px 300px;
+  animation: driftStars 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#motionCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--magenta-2);
+  box-shadow: 0 0 22px var(--magenta);
+  opacity: 0.72;
+  animation: floatSpark 7s ease-in-out infinite;
+}
+
+.spark::before,
+.spark::after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: inherit;
+  content: "";
+}
+
+.spark::before {
+  transform: translateX(-45%);
+}
+
+.spark::after {
+  transform: translateY(-45%);
+}
+
+.spark-1 {
+  left: 16%;
+  top: 22%;
+}
+
+.spark-2 {
+  right: 13%;
+  top: 18%;
+  animation-delay: -1.8s;
+}
+
+.spark-3 {
+  left: 11%;
+  bottom: 20%;
+  animation-delay: -3.2s;
+}
+
+.spark-4 {
+  right: 19%;
+  bottom: 27%;
+  animation-delay: -4.6s;
+}
+
+.proposal-card,
+.celebration {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 720px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, oklch(0.22 0.08 305 / 0.72), oklch(0.1 0.055 305 / 0.52)),
+    var(--panel);
+  box-shadow: 0 18px 46px var(--shadow);
+  padding: clamp(26px, 5vw, 54px);
+  text-align: center;
+}
+
+.soft-line {
+  margin: 0 0 14px;
+  color: var(--soft);
+  font-size: clamp(0.9rem, 1.9vw, 1.05rem);
+  font-weight: 700;
+}
+
+h1,
+h2,
+.message,
+.celebration p {
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(3.4rem, 10vw, 6rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-shadow:
+    0 0 24px oklch(0.74 0.26 338 / 0.22),
+    0 0 34px oklch(0.84 0.24 145 / 0.16);
+}
+
+h2 {
+  font-size: clamp(2.7rem, 7vw, 5rem);
+}
+
+.message,
+.celebration p {
+  max-width: 42rem;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.75;
+}
+
+.button-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 22px);
+  min-height: 240px;
+  margin-top: clamp(30px, 6vw, 48px);
+}
+
+.answer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  min-width: 8.8rem;
+  min-height: 3.2rem;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  font-weight: 900;
+  line-height: 1;
+  transform: translate(var(--move-x, 0), var(--move-y, 0)) scale(var(--scale, 1));
+  transition:
+    transform 210ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 210ms ease,
+    opacity 180ms ease;
+  transform-origin: center;
+}
+
+.answer-button:focus-visible {
+  outline: 3px solid oklch(0.9 0.22 145 / 0.84);
+  outline-offset: 5px;
+}
+
+.answer-button:hover {
+  transform: translate(var(--move-x, 0), calc(var(--move-y, 0) - 2px)) scale(var(--scale, 1));
+}
+
+.accept {
+  --scale: 1;
+  --move-x: 0px;
+  --move-y: 0px;
+  min-width: clamp(11.6rem, 34vw, 15rem);
+  min-height: 5.2rem;
+  padding: 0.95rem clamp(1.35rem, 3vw, 2.2rem);
+  background: linear-gradient(135deg, var(--green), var(--green-2));
+  color: oklch(0.09 0.06 150);
+  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  box-shadow:
+    0 0 0 1px oklch(0.98 0.14 130 / 0.5) inset,
+    0 0 34px oklch(0.86 0.28 143 / 0.62),
+    0 0 58px oklch(0.72 0.29 338 / 0.26),
+    0 16px 36px oklch(0.06 0.06 305 / 0.44);
+  text-shadow: 0 2px 10px oklch(0.98 0.12 130 / 0.4);
+}
+
+.reject {
+  --scale: 1;
+  --move-x: 0px;
+  --move-y: 0px;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid oklch(0.78 0.23 338 / 0.58);
+  background: oklch(0.15 0.075 310 / 0.72);
+  color: oklch(0.92 0.07 325);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  box-shadow: 0 0 20px oklch(0.72 0.28 338 / 0.24);
+}
+
+.reject:hover {
+  background: oklch(0.19 0.09 312 / 0.74);
+}
+
+.tiny-note {
+  min-height: 1.7em;
+  margin: 4px 0 0;
+  color: oklch(0.84 0.06 255);
+  font-size: clamp(0.92rem, 1.8vw, 1rem);
+  line-height: 1.65;
+}
+
+.celebration {
+  animation: popIn 420ms cubic-bezier(0.2, 0.9, 0.22, 1) both;
+}
+
+.celebration::before {
+  display: block;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 18px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 32%, white 0 12%, transparent 13%),
+    linear-gradient(135deg, var(--green), var(--magenta));
+  box-shadow: 0 0 44px oklch(0.86 0.28 143 / 0.36), 0 0 58px oklch(0.74 0.28 338 / 0.34);
+  content: "♥";
+  color: white;
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 74px;
+}
+
+.replay {
+  margin-top: 30px;
+  min-width: 10rem;
+  padding: 0.95rem 1.35rem;
+  background: white;
+  color: oklch(0.15 0.07 305);
+  font-size: 1rem;
+}
+
+.is-accepted .proposal-card {
+  display: none;
+}
+
+.burst-heart {
+  position: fixed;
+  z-index: 3;
+  left: var(--x);
+  top: var(--y);
+  color: var(--green-2);
+  font-size: var(--size);
+  font-weight: 900;
+  pointer-events: none;
+  text-shadow: 0 0 18px var(--green), 0 0 28px var(--magenta);
+  animation: burstHeart 1100ms ease-out forwards;
+}
+
+@keyframes driftStars {
+  from {
+    opacity: 0.38;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0.76;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSpark {
+  0%,
+  100% {
+    opacity: 0.44;
+    transform: rotate(-45deg) translate3d(0, 0, 0) scale(0.8);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: rotate(-45deg) translate3d(0, -18px, 0) scale(1.12);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes burstHeart {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-12deg);
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 160px)) scale(1.35) rotate(12deg);
+  }
+}
+
+@media (max-width: 620px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .proposal {
+    align-items: start;
+    padding-top: max(54px, env(safe-area-inset-top));
+  }
+
+  .proposal-card,
+  .celebration {
+    border-radius: 14px;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 16vw, 4.25rem);
+  }
+
+  .button-zone {
+    min-height: 250px;
+    gap: 10px;
+  }
+
+  .accept {
+    min-width: 11.4rem;
+    min-height: 4.8rem;
+    font-size: clamp(1.85rem, 10vw, 2.65rem);
+  }
+
+  .reject {
+    min-width: 6.9rem;
+    padding-inline: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
